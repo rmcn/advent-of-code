@@ -1,15 +1,11 @@
-using System.Collections.Specialized;
 using System.Diagnostics;
-using System.Net;
-using System.Runtime.InteropServices;
-using System.Text;
 using AdventOfCode;
 
 static class Advent
 {
     private static readonly HttpClient Client = new(new HttpClientHandler { UseCookies = false }) { BaseAddress = new Uri("https://adventofcode.com/") };
 
-    private static string CacheDir => Environment.GetEnvironmentVariable("AOC_CACHE_DIR") ?? "";
+    private static string CacheDir => Environment.GetEnvironmentVariable("AOC_CACHE_DIR") ?? throw new Exception("Please set AOC_CACHE_DIR");
 
     private static string PathFor(Solution solution, string type)
     {
