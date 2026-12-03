@@ -71,6 +71,12 @@ public class Grid<T>
         }
     }
 
+    public T this[int x, int y]
+    {
+        get => this[new Point(x, y)];
+        set { this[new Point(x, y)] = value; }
+    }
+
     private Point Wrap(Point p) => Grid.Wrap(p, Width, Height);
 
     public static Point Wrap(Point p, int width, int height)

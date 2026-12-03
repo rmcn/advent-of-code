@@ -47,7 +47,5 @@ public class Day02 : Solution
             counts[next.Key] = 0;
             curr = next.Key;
         }
-
-        return 0;
     }
 }
