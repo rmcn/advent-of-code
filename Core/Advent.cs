@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Web;
 using AdventOfCode;
 
 static class Advent
@@ -84,7 +85,8 @@ static class Advent
             if (candidate[iLast] == string.Empty)
                 candidate.RemoveAt(iLast);
 
-            example = string.Join('\n', candidate)[11..];
+            var exampleHtml = string.Join('\n', candidate)[11..];
+            example = HttpUtility.HtmlDecode(exampleHtml);
 
             Console.WriteLine($"Found example:\n{example}");
         }
